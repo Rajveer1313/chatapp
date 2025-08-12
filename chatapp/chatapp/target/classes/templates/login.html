@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+</head>
+<body>
+<h2 class="text-center m-5"> welcome to chat application</h2>
+<form action="/logined" method="post" class=" m-5 p-3 border rounded border-dark fw-bold ">
+    <h2 class="text-center mb-2 ">Login</h2>
+
+    <div th:if="${successMsg}" style="color: green; font-weight: bold;">
+        <p th:text="${successMsg}"></p>
+    </div>
+
+    <div th:if="${errorMsg}" style="color: red; font-weight: bold;">
+        <p th:text="${errorMsg}"></p>
+    </div>
+
+    <!-- Failure message -->
+    <div th:if="${failMsg}" style="color: red; font-weight: bold;">
+        <p th:text="${failMsg}"></p>
+    </div>
+    <div class="mb-3">
+        <label for="userEmail" class="form-label">Email address</label>
+        <input type="email" required name="userEmail" class="form-control" id="userEmail" aria-describedby="emailHelp">
+    </div>
+    <div class="mb-3">
+        <label for="Password" class="form-label">Password</label>
+        <input type="password" required class="form-control" id="Password" name="Password">
+    </div>
+    <div class="mb-3 form-check">
+        <input type="checkbox" required class="form-check-input" id="exampleCheck1">
+        <label class="form-check-label" for="exampleCheck1">Check me out</label>
+    </div>
+    <div>
+        <p>For Registration click <a href="/registration">Registration</a></p>
+    </div>
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+</html>
